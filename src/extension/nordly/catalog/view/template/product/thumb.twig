@@ -1,0 +1,38 @@
+<div class="nordly-product-card">
+  <div class="nordly-product-image">
+    <a href="{{ href }}">
+      <img src="{{ thumb }}" alt="{{ name }}" title="{{ name }}" loading="lazy"/>
+    </a>
+    {% if special %}
+      <span class="nordly-badge-sale">Акция{% if discount_percent %} -{{ discount_percent }}%{% endif %}</span>
+    {% endif %}
+  </div>
+  <div class="nordly-product-body">
+    <div class="nordly-product-meta">
+      <span>{{ sku }}</span>
+      <span class="{{ in_stock ? 'nordly-stock-ok' : 'nordly-stock-out' }}">{{ stock_label }}</span>
+    </div>
+    <h4 class="nordly-product-title"><a href="{{ href }}">{{ name }}</a></h4>
+    {% if price %}
+      <div class="nordly-product-price">
+        {% if not special %}
+          <span class="nordly-price-current">{{ price }}</span>
+        {% else %}
+          <span class="nordly-price-current">{{ special }}</span>
+          <span class="nordly-price-old">{{ price }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+    <form method="post" data-oc-toggle="ajax" data-oc-load="{{ cart }}" data-oc-target="#cart" class="nordly-product-actions">
+      <input type="hidden" name="product_id" value="{{ product_id }}"/>
+      <input type="hidden" name="quantity" value="{{ minimum }}"/>
+      <button type="submit" formaction="{{ cart_add }}" class="btn btn-primary btn-cart" {% if not in_stock %}disabled{% endif %}>
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>{{ in_stock ? 'В корзину' : 'Нет в наличии' }}</span>
+      </button>
+      <button type="submit" formaction="{{ wishlist_add }}" class="btn-wish" title="{{ button_wishlist }}" aria-label="{{ button_wishlist }}">
+        <i class="fa-regular fa-heart"></i>
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+  </main>
+  <footer class="nordly-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="nordly-brand mb-2">
+            <span class="nordly-brand-title">NORDLY</span>
+            <span class="nordly-brand-sub">Пространство для жизни</span>
+          </div>
+          <p class="small text-muted mb-0">Товары для дома и повседневного комфорта в эстетике скандинавского минимализма и Japandi.</p>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h5>Каталог</h5>
+          <ul class="list-unstyled">
+            <li><a href="{{ nordly_catalog }}">Все товары</a></li>
+            {% for category in nordly_categories %}
+              <li><a href="{{ category.href }}">{{ category.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <h5>Информация</h5>
+          <ul class="list-unstyled">
+            {% for information in informations %}
+              <li><a href="{{ information.href }}">{{ information.title }}</a></li>
+            {% endfor %}
+            <li><a href="{{ contact }}">Контакты</a></li>
+            <li><a href="{{ account }}">Личный кабинет</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h5>Контакты</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2">{{ nordly_address }}</li>
+            <li class="mb-1">{{ nordly_telephone }}</li>
+            <li class="mb-1">{{ nordly_email }}</li>
+            <li class="text-muted">{{ nordly_open }}</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: var(--nordly-border);"/>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted">
+        <span>&copy; 2026 NORDLY — Home &amp; Lifestyle Store.</span>
+        <span>Пространство для жизни</span>
+      </div>
+    </div>
+  </footer>
+</div>
+{{ cookie }}
+<script src="{{ bootstrap }}" type="text/javascript"></script>
+{% for script in scripts %}
+  <script src="{{ script.href }}" type="text/javascript"></script>
+{% endfor %}
+</body>
+</html>

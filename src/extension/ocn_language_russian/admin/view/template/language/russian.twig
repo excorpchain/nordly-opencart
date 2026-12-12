@@ -1,0 +1,1029 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="button" id="button-check-update" data-bs-toggle="tooltip" title="{{ button_check_update }}" aria-label="{{ button_check_update }}" class="btn btn-secondary"><i class="fas fa-sync-alt"></i></button>
+        <button type="submit" id="button-save" form="form-language" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fas fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fas fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header"><i class="fas fa-pencil-alt"></i> {{ text_edit }}</div>
+      <div class="card-body">
+        <ul class="nav nav-tabs">
+          <li class="nav-item"><a href="#tab-status" data-bs-toggle="tab" class="nav-link active">{{ tab_status }}</a></li>
+          <li class="nav-item"><a href="#tab-setting" data-bs-toggle="tab" class="nav-link">{{ tab_setting }}</a></li>
+          <li class="nav-item"><a href="#tab-translation" data-bs-toggle="tab" class="nav-link">{{ tab_translation }}</a></li>
+          <li class="nav-item"><a href="#tab-seo" data-bs-toggle="tab" class="nav-link">{{ tab_seo }}</a></li>
+          <li class="nav-item"><a href="#tab-restore" data-bs-toggle="tab" class="nav-link">{{ tab_restore }}</a></li>
+          <li class="nav-item"><a href="#tab-fix" data-bs-toggle="tab" class="nav-link">{{ tab_fix }}</a></li>
+          <li class="nav-item"><a href="#tab-update" data-bs-toggle="tab" class="nav-link">{{ tab_update }}</a></li>
+        </ul>
+        <div class="tab-content">
+            <div id="tab-status" class="tab-pane active">
+              <form id="form-language" action="{{ save }}" method="post" data-oc-toggle="ajax">
+              <div class="row mb-3 mt-3">
+                <label for="input-status" class="col-sm-2 col-form-label">{{ entry_status }}</label>
+                <div class="col-sm-10">
+                  <div class="form-check form-switch form-switch-lg">
+                    <input type="checkbox" name="language_russian_status" value="1" id="input-status" class="form-check-input"{% if language_russian_status %} checked{% endif %}/>
+                  </div>
+                </div>
+              </div>
+              </form>
+              <div class="row mb-3">
+                <div class="col-sm-2 col-form-label">{{ entry_version }}</div>
+                <div class="col-sm-10">
+                  <div class="form-control-plaintext">{{ extension_version }}</div>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-sm-10 offset-sm-2">
+                  {% if extension_links.repository %}
+                    <a href="{{ extension_links.repository }}" class="me-3" target="_blank" rel="noopener">{{ text_repository }}</a>
+                  {% endif %}
+                  {% if extension_links.forum %}
+                    <a href="{{ extension_links.forum }}" class="me-3" target="_blank" rel="noopener">{{ text_forum }}</a>
+                  {% endif %}
+                  {% if extension_links.site %}
+                    <a href="{{ extension_links.site }}" target="_blank" rel="noopener">{{ text_site }}</a>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+            <div id="tab-setting" class="tab-pane">
+              <fieldset class="mt-3">
+                <legend>{{ text_default }}</legend>
+                <div class="row mb-3">
+                  <label for="input-preset" class="col-sm-2 col-form-label">{{ entry_preset }}</label>
+                  <div class="col-sm-10">
+                    <select name="language_russian_preset" id="input-preset" class="form-select" form="form-language">
+                      <option value="">{{ text_preset_none }}</option>
+                      {% for preset in presets %}
+                        <option value="{{ preset.code }}"{% if preset_selected == preset.code %} selected{% endif %}>{{ preset.name }}</option>
+                      {% endfor %}
+                    </select>
+                    <div class="form-text">{{ help_preset }}</div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <label for="input-default-country" class="col-sm-2 col-form-label">{{ entry_preset_country }}</label>
+                  <div class="col-sm-10">
+                    <div class="form-check form-switch form-switch-lg">
+                      <input type="checkbox" name="language_russian_default_country" value="1" id="input-default-country" class="form-check-input" form="form-language"{% if preset_active.country %} checked{% endif %}/>
+                      <label for="input-default-country" class="form-check-label">{{ text_value_country }}</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <label for="input-preset-zone" class="col-sm-2 col-form-label">{{ entry_preset_zone }}</label>
+                  <div class="col-sm-10">
+                    <select name="language_russian_zone_id" id="input-preset-zone" class="form-select" form="form-language">
+                      <option value="">{{ text_zone_select }}</option>
+                      {% for zone in zones %}
+                        <option value="{{ zone.zone_id }}"{% if zone.zone_id == preset_zone_id %} selected{% endif %}>{{ zone.name }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <label for="input-default-timezone" class="col-sm-2 col-form-label">{{ entry_preset_timezone }}</label>
+                  <div class="col-sm-10">
+                    <div class="form-check form-switch form-switch-lg">
+                      <input type="checkbox" name="language_russian_default_timezone" value="1" id="input-default-timezone" class="form-check-input" form="form-language"{% if preset_active.timezone %} checked{% endif %}/>
+                      <label for="input-default-timezone" class="form-check-label">{{ text_value_timezone }}</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <label for="input-default-language" class="col-sm-2 col-form-label">{{ entry_preset_language }}</label>
+                  <div class="col-sm-10">
+                    <div class="form-check form-switch form-switch-lg">
+                      <input type="checkbox" name="language_russian_default_language" value="1" id="input-default-language" class="form-check-input" form="form-language"{% if preset_active.language %} checked{% endif %}/>
+                      <label for="input-default-language" class="form-check-label">{{ text_value_language }}</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <label for="input-default-language-admin" class="col-sm-2 col-form-label">{{ entry_preset_language_admin }}</label>
+                  <div class="col-sm-10">
+                    <div class="form-check form-switch form-switch-lg">
+                      <input type="checkbox" name="language_russian_default_language_admin" value="1" id="input-default-language-admin" class="form-check-input" form="form-language"{% if preset_active.language_admin %} checked{% endif %}/>
+                      <label for="input-default-language-admin" class="form-check-label">{{ text_value_language_admin }}</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <label for="input-default-currency" class="col-sm-2 col-form-label">{{ entry_preset_currency }}</label>
+                  <div class="col-sm-10">
+                    <div class="form-check form-switch form-switch-lg">
+                      <input type="checkbox" name="language_russian_default_currency" value="1" id="input-default-currency" class="form-check-input" form="form-language"{% if preset_active.currency %} checked{% endif %}/>
+                      <label for="input-default-currency" class="form-check-label">{{ text_value_currency }}</label>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          <div id="tab-translation" class="tab-pane">
+            {% if translation_error %}
+              <div class="alert alert-warning mt-3">{{ translation_error }}</div>
+            {% else %}
+              <form id="form-translation" action="{{ translate }}" method="post">
+                <div class="d-flex justify-content-between align-items-center mt-3 mb-3">
+                  <div class="form-check form-switch form-switch-lg mb-0">
+                    <input type="checkbox" id="input-translation-all" class="form-check-input"{% if translation_all %} checked{% endif %}/>
+                    <label for="input-translation-all" class="form-check-label">{{ entry_translation_all }}</label>
+                  </div>
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-language"></i> {{ button_translate }}</button>
+                </div>
+                <p>{{ text_translation }}</p>
+                <div class="accordion" id="accordion-translation">
+                  {% for group in translation_groups %}
+                    <div class="accordion-item">
+                      <h2 class="accordion-header"><button type="button" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse-{{ group.code }}">{{ group.title }}</button></h2>
+                      <div id="collapse-{{ group.code }}" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                          {% if group.note %}
+                            <p>{{ group.note }}</p>
+                          {% endif %}
+                          {% for section in group.sections %}
+                            {% if section.title %}
+                              <div class="fw-bold mb-2{% if not loop.first %} mt-4{% endif %}">{{ section.title }}</div>
+                            {% endif %}
+                            <div class="table-responsive{% if not section.title and not loop.first %} mt-4{% endif %}">
+                              <table class="table table-bordered align-middle mb-0">
+                                <thead>
+                                  <tr>
+                                    <th>{{ column_code }}</th>
+                                    <th>{{ column_current }}</th>
+                                    <th>{{ column_new }}</th>
+                                    <th class="text-center">
+                                      <div class="form-check form-switch d-inline-block mb-0">
+                                        <input type="checkbox" class="form-check-input translation-section-switch"{% if section.all %} checked{% endif %}/>
+                                      </div>
+                                    </th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {% for row in section.rows %}
+                                    <tr data-key="{{ row.key }}">
+                                      <td>{{ row.label }}</td>
+                                      <td><span class="translation-current">{{ row.current }}</span>{% if section.dual %} / <span class="translation-current-extra">{{ row.current_extra }}</span>{% endif %}</td>
+                                      <td>
+                                        <input type="text" name="name[{{ row.key }}]" value="{{ row.name }}" placeholder="{{ section.dual ? column_title : column_new }}" class="form-control translation-name"{% if not row.apply %} readonly{% endif %}/>
+                                        {% if section.dual %}
+                                          <input type="text" name="extra[{{ row.key }}]" value="{{ row.extra }}" placeholder="{{ section.code == 'customer_group' ? column_description : column_unit }}" class="form-control mt-1 translation-extra"{% if not row.apply %} readonly{% endif %}/>
+                                        {% endif %}
+                                      </td>
+                                      <td class="text-center">
+                                        <div class="form-check form-switch d-inline-block mb-0">
+                                          <input type="checkbox" name="selected[]" value="{{ row.key }}" class="form-check-input translation-switch"{% if row.apply %} checked{% endif %}/>
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  {% endfor %}
+                                </tbody>
+                              </table>
+                            </div>
+                          {% endfor %}
+                        </div>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              </form>
+            {% endif %}
+          </div>
+          <div id="tab-seo" class="tab-pane">
+            {% if seo_error %}
+              <div class="alert alert-warning mt-3">{{ seo_error }}</div>
+            {% else %}
+              <form id="form-seo" action="{{ seo }}" method="post">
+                <div class="d-flex justify-content-end mt-3 mb-3">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-link"></i> {{ button_seo }}</button>
+                </div>
+                <p>{{ text_seo }}</p>
+                <div class="table-responsive">
+                  <table class="table table-bordered align-middle mb-0">
+                    <thead>
+                      <tr>
+                        <th>{{ column_seo_page }}</th>
+                        <th>{{ column_seo_route }}</th>
+                        <th>{{ column_current }}</th>
+                        {% if seo_multi_store %}
+                          <th>{{ column_seo_store }}</th>
+                        {% endif %}
+                        <th>{{ column_seo_keyword }}</th>
+                        <th class="text-center">
+                          <div class="form-check form-switch d-inline-block mb-0">
+                            <input type="checkbox" id="input-seo-all" class="form-check-input"/>
+                          </div>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for row in seo_rows %}
+                        <tr data-key="{{ row.id }}">
+                          <td>{{ row.label }}</td>
+                          <td>{{ row.value }}</td>
+                          <td><span class="seo-current">{{ row.current ? row.current : text_seo_missing }}</span></td>
+                          {% if seo_multi_store %}
+                            <td>{{ row.store }}</td>
+                          {% endif %}
+                          <td>
+                            <input type="text" name="keyword[{{ row.id }}]" value="{{ row.keyword }}" class="form-control seo-keyword" readonly/>
+                          </td>
+                          <td class="text-center">
+                            <div class="form-check form-switch d-inline-block mb-0">
+                              <input type="checkbox" name="selected[]" value="{{ row.id }}" class="form-check-input seo-switch"/>
+                            </div>
+                          </td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </form>
+            {% endif %}
+          </div>
+          <div id="tab-restore" class="tab-pane">
+            <div class="row mb-3 mt-3">
+              <label for="input-english-import" class="col-sm-2 col-form-label">{{ entry_english_import }}</label>
+              <div class="col-sm-10">
+                <div class="form-check form-switch form-switch-lg">
+                  <input type="checkbox" id="input-english-import" class="form-check-input"/>
+                  <label for="input-english-import" class="form-check-label">{{ text_english_import }}</label>
+                </div>
+                <div class="form-text">{{ text_restore_help }}</div>
+              </div>
+            </div>
+            <div class="row mb-3" id="english-restore">
+              <div class="col-sm-10 offset-sm-2">
+                <button type="button" id="button-english" class="btn btn-primary" data-mode="{{ english_installed ? 'descriptions' : 'language' }}"{% if english_installed %} disabled{% endif %}>{% if english_installed %}{{ button_english_descriptions }}{% else %}{{ button_english }}{% endif %}</button>
+              </div>
+            </div>
+          </div>
+          <div id="tab-fix" class="tab-pane">
+            <fieldset class="mt-3">
+              <legend>{{ text_editor }}</legend>
+              {% if editor_route_error %}
+                <div class="alert alert-warning">{{ editor_route_error }}</div>
+              {% endif %}
+              <div class="row mb-3">
+                <label for="input-editor-route" class="col-sm-2 col-form-label">{{ entry_editor_route }}</label>
+                <div class="col-sm-10">
+                  <div class="form-check form-switch form-switch-lg">
+                    <input type="checkbox" name="language_russian_editor_route" value="1" id="input-editor-route" class="form-check-input" form="form-language"{% if language_russian_editor_route %} checked{% endif %}/>
+                  </div>
+                  <div class="form-text">{{ help_editor_route }}</div>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+          <div id="tab-update" class="tab-pane">
+            <div class="row mb-3 mt-3">
+              <div class="col-sm-2 col-form-label">{{ entry_version_installed }}</div>
+              <div class="col-sm-10">
+                <div class="form-control-plaintext" id="update-installed-version">{{ extension_version }}</div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-sm-2 col-form-label">{{ entry_version_available }}</div>
+              <div class="col-sm-10">
+                <div class="form-control-plaintext" id="update-available-version">{{ text_update_checking }}</div>
+                <div id="update-remote"></div>
+              </div>
+            </div>
+            <p>{{ text_update_help }}</p>
+            <div class="mb-3">
+              <button type="button" id="button-compare" data-icon="fa-search" class="btn btn-secondary"><i class="fas fa-search"></i> {{ button_compare }}</button>
+              <button type="button" id="button-upgrade" data-icon="fa-download" class="btn btn-secondary" disabled><i class="fas fa-download"></i> {{ button_upgrade }}</button>
+            </div>
+            <div id="update-files"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript"><!--
+var presetZoneIds = {{ preset_zone_ids|json_encode|raw }};
+
+$('#input-preset').on('change', function() {
+    var code = $(this).val();
+    var enabled = code !== '';
+
+    $('#input-default-country, #input-default-timezone, #input-default-language, #input-default-language-admin, #input-default-currency').prop('checked', enabled);
+
+    if (code === 'russia') {
+        $('#input-preset-zone').val('');
+    } else if (presetZoneIds[code]) {
+        $('#input-preset-zone').val(String(presetZoneIds[code]));
+    }
+});
+
+var languageSaving = false;
+
+function languageToolbar() {
+    return $('#content .page-header .float-end');
+}
+
+function languageSaveBusy(busy, message) {
+    var toolbar = languageToolbar();
+    var saveButton = $('#button-save');
+    var saveIcon = saveButton.find('i');
+
+    languageSaving = busy;
+    $('#input-english-import').prop('disabled', busy);
+
+    if (busy) {
+        $('#button-english').prop('disabled', true);
+    } else {
+        englishButtonState();
+    }
+
+    toolbar.find('button').each(function() {
+        var button = $(this);
+
+        if (busy) {
+            if (button.data('ocn-lock-was') === undefined) {
+                button.data('ocn-lock-was', button.prop('disabled'));
+            }
+
+            button.prop('disabled', true);
+            return;
+        }
+
+        if (button.data('ocn-checking')) {
+            button.prop('disabled', true);
+        } else if (button.data('ocn-lock-was') !== undefined) {
+            button.prop('disabled', button.data('ocn-lock-was'));
+        }
+
+        button.removeData('ocn-lock-was');
+    });
+
+    var link = toolbar.find('a.btn');
+
+    if (busy) {
+        link.addClass('disabled').attr('aria-disabled', 'true').attr('tabindex', '-1');
+        saveIcon.removeClass('fa-save').addClass('fa-circle-notch fa-spin');
+        saveButton.attr('aria-busy', 'true');
+
+        if (!$('#ocn-language-save-veil').length) {
+            var status = $('<div id="ocn-language-save-status" class="position-fixed top-50 start-50 translate-middle d-flex align-items-center gap-3 bg-white text-dark shadow-lg rounded-3 px-4 py-3" style="z-index:1060" role="status" aria-live="polite"></div>');
+
+            status.append('<i class="fas fa-circle-notch fa-spin fa-2x text-primary" aria-hidden="true"></i>');
+            status.append($('<span class="fs-5 fw-semibold"></span>').text(message || {{ text_saving|json_encode|raw }}));
+            $('body').append('<div id="ocn-language-save-veil" class="modal-backdrop fade show"></div>').append(status);
+        }
+
+        return;
+    }
+
+    link.removeClass('disabled').removeAttr('aria-disabled').removeAttr('tabindex');
+    saveIcon.removeClass('fa-circle-notch fa-spin').addClass('fa-save');
+    saveButton.removeAttr('aria-busy');
+    $('#ocn-language-save-veil, #ocn-language-save-status').remove();
+}
+
+$('#form-language').on('submit', function(e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    if (languageSaving) {
+        return;
+    }
+
+    var form = $(this);
+
+    languageSaveBusy(true);
+
+    $.ajax({
+        url: form.attr('action').replaceAll('&amp;', '&'),
+        type: 'post',
+        data: form.serialize(),
+        dataType: 'json',
+        complete: function() {
+            languageSaveBusy(false);
+        },
+        success: function(json) {
+            $('.alert-dismissible').remove();
+
+            if (json['error']) {
+                $('#alert').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + json['error'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+            }
+
+            if (json['success']) {
+                $('#alert').prepend('<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> ' + json['success'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+            }
+        }
+    });
+});
+
+languageToolbar().on('click', 'a.btn', function(e) {
+    if (languageSaving || $(this).hasClass('disabled')) {
+        e.preventDefault();
+    }
+});
+
+function englishButtonState() {
+    var button = $('#button-english');
+
+    if (languageSaving) {
+        button.prop('disabled', true);
+        return;
+    }
+
+    if (button.data('mode') === 'descriptions') {
+        button.prop('disabled', !$('#input-english-import').prop('checked'));
+        return;
+    }
+
+    button.prop('disabled', false);
+}
+
+$('#input-english-import').on('change', englishButtonState);
+
+$('#button-english').on('click', function() {
+    var button = $(this);
+
+    if (languageSaving || button.prop('disabled')) {
+        return;
+    }
+
+    if (button.data('mode') === 'descriptions' && !$('#input-english-import').prop('checked')) {
+        return;
+    }
+
+    var busyText = button.data('mode') === 'descriptions'
+        ? {{ text_english_descriptions|json_encode|raw }}
+        : {{ text_english_adding|json_encode|raw }};
+
+    languageSaveBusy(true, busyText);
+
+    $.ajax({
+        url: '{{ english }}'.replaceAll('&amp;', '&'),
+        type: 'post',
+        data: {import: $('#input-english-import').prop('checked') ? 1 : 0},
+        dataType: 'json',
+        complete: function() {
+            languageSaveBusy(false);
+        },
+        success: function(json) {
+            $('.alert-dismissible').remove();
+
+            if (json['error']) {
+                $('#alert').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + json['error'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+            }
+
+            if (json['success']) {
+                $('#alert').prepend('<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> ' + json['success'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+            }
+
+            if (json['installed']) {
+                button.text({{ button_english_descriptions|json_encode|raw }});
+                button.data('mode', 'descriptions');
+            }
+        },
+        error: function() {
+            $('#alert').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + {{ error_english|json_encode|raw }} + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+        }
+    });
+});
+
+function translationRowState(row) {
+    var enabled = row.find('.translation-switch').prop('checked');
+
+    row.find('.translation-name, .translation-extra').prop('readonly', !enabled);
+}
+
+function translationSectionState(table) {
+    var switches = table.find('.translation-switch');
+
+    table.find('.translation-section-switch').prop('checked', switches.length > 0 && switches.length === switches.filter(':checked').length);
+}
+
+function translationMasterState() {
+    var switches = $('#form-translation .translation-switch');
+
+    $('#input-translation-all').prop('checked', switches.length > 0 && switches.length === switches.filter(':checked').length);
+}
+
+function translationBusy(form, busy) {
+    var button = form.find('button[type="submit"]');
+    var icon = button.find('i');
+
+    button.prop('disabled', busy);
+    form.find('#input-translation-all, .translation-section-switch, .translation-switch').prop('disabled', busy);
+
+    if (busy) {
+        icon.removeClass('fa-language').addClass('fa-circle-notch fa-spin');
+        form.find('.translation-name, .translation-extra').prop('disabled', true);
+        return;
+    }
+
+    icon.removeClass('fa-circle-notch fa-spin').addClass('fa-language');
+    form.find('.translation-name, .translation-extra').prop('disabled', false);
+    form.find('tbody tr').each(function() {
+        translationRowState($(this));
+    });
+}
+
+$('#input-translation-all').on('change', function() {
+    var enabled = $(this).prop('checked');
+    var form = $('#form-translation');
+
+    form.find('.translation-switch, .translation-section-switch').prop('checked', enabled);
+    form.find('tbody tr').each(function() {
+        translationRowState($(this));
+    });
+});
+
+$('#form-translation').on('change', '.translation-section-switch', function() {
+    var table = $(this).closest('table');
+    var enabled = $(this).prop('checked');
+
+    table.find('.translation-switch').prop('checked', enabled);
+    table.find('tbody tr').each(function() {
+        translationRowState($(this));
+    });
+    translationMasterState();
+});
+
+$('#form-translation').on('change', '.translation-switch', function() {
+    translationRowState($(this).closest('tr'));
+    translationSectionState($(this).closest('table'));
+    translationMasterState();
+});
+
+function seoRowState(row) {
+    row.find('.seo-keyword').prop('readonly', !row.find('.seo-switch').prop('checked'));
+}
+
+function seoMasterState() {
+    var switches = $('#form-seo .seo-switch');
+
+    $('#input-seo-all').prop('checked', switches.length > 0 && switches.length === switches.filter(':checked').length);
+}
+
+function seoBusy(form, busy) {
+    var button = form.find('button[type="submit"]');
+    var icon = button.find('i');
+
+    button.prop('disabled', busy);
+    form.find('#input-seo-all, .seo-switch').prop('disabled', busy);
+
+    if (busy) {
+        icon.removeClass('fa-link').addClass('fa-circle-notch fa-spin');
+        form.find('.seo-keyword').prop('disabled', true);
+        return;
+    }
+
+    icon.removeClass('fa-circle-notch fa-spin').addClass('fa-link');
+    form.find('.seo-keyword').prop('disabled', false);
+    form.find('tbody tr').each(function() {
+        seoRowState($(this));
+    });
+}
+
+$('#input-seo-all').on('change', function() {
+    var enabled = $(this).prop('checked');
+    var form = $('#form-seo');
+
+    form.find('.seo-switch').prop('checked', enabled);
+    form.find('tbody tr').each(function() {
+        seoRowState($(this));
+    });
+});
+
+$('#form-seo').on('change', '.seo-switch', function() {
+    seoRowState($(this).closest('tr'));
+    seoMasterState();
+});
+
+$('#form-seo').on('submit', function(e) {
+    e.preventDefault();
+
+    var form = $(this);
+    var button = form.find('button[type="submit"]');
+
+    if (button.prop('disabled')) {
+        return;
+    }
+
+    var data = form.serialize();
+
+    seoBusy(form, true);
+
+    $.ajax({
+        url: form.attr('action').replaceAll('&amp;', '&'),
+        type: 'post',
+        data: data,
+        dataType: 'json',
+        complete: function() {
+            seoBusy(form, false);
+        },
+        success: function(json) {
+            $('.alert-dismissible').remove();
+
+            if (json['error']) {
+                $('#alert').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + json['error'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+            }
+
+            if (json['success']) {
+                $('#alert').prepend('<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> ' + json['success'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+
+                $.each(json['rows'] || [], function(_, row) {
+                    var line = form.find('tr[data-key="' + row['key'] + '"]');
+
+                    line.find('.seo-current').text(row['current']);
+                    line.find('.seo-switch').prop('checked', false);
+                    seoRowState(line);
+                });
+
+                seoMasterState();
+            }
+        }
+    });
+});
+
+$('#form-translation').on('submit', function(e) {
+    e.preventDefault();
+
+    var form = $(this);
+    var button = form.find('button[type="submit"]');
+
+    if (button.prop('disabled')) {
+        return;
+    }
+
+    var data = form.serialize();
+
+    translationBusy(form, true);
+
+    $.ajax({
+        url: form.attr('action').replaceAll('&amp;', '&'),
+        type: 'post',
+        data: data,
+        dataType: 'json',
+        complete: function() {
+            translationBusy(form, false);
+        },
+        success: function(json) {
+            $('.alert-dismissible').remove();
+
+            if (json['error']) {
+                $('#alert').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + json['error'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+            }
+
+            if (json['success']) {
+                $('#alert').prepend('<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> ' + json['success'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+
+                $.each(json['rows'], function(_, row) {
+                    var line = form.find('tr[data-key="' + row['key'] + '"]');
+                    var extra = line.find('.translation-extra');
+                    var same = line.find('.translation-name').val() === row['current'];
+
+                    line.find('.translation-current').text(row['current']);
+
+                    if (extra.length) {
+                        line.find('.translation-current-extra').text(row['current_extra']);
+                        same = same && extra.val() === row['current_extra'];
+                    }
+
+                    if (same) {
+                        line.find('.translation-switch').prop('checked', false);
+                        translationRowState(line);
+                    }
+                });
+
+                form.find('table').each(function() {
+                    translationSectionState($(this));
+                });
+                translationMasterState();
+            }
+        }
+    });
+});
+
+var updateReady = false;
+
+$('#button-check-update').on('click', function() {
+    checkLanguageUpdate();
+});
+
+$('#button-compare').on('click', function() {
+    var button = $(this);
+
+    if (button.prop('disabled')) {
+        return;
+    }
+
+    updateReady = false;
+    setUpdateBusy(true, button);
+    $('#update-files').empty();
+
+    $.ajax({
+        url: '{{ compare }}'.replaceAll('&amp;', '&'),
+        dataType: 'json',
+        success: function(json) {
+            applyCompareResult(json);
+        },
+        error: function() {
+            applyCompareResult({error: {{ error_update_files|json_encode|raw }}});
+        },
+        complete: function() {
+            setUpdateBusy(false);
+        }
+    });
+});
+
+$('#button-upgrade').on('click', function() {
+    var button = $(this);
+
+    if (button.prop('disabled') || !updateReady) {
+        return;
+    }
+
+    setUpdateBusy(true, button);
+
+    $.ajax({
+        url: '{{ upgrade }}'.replaceAll('&amp;', '&'),
+        type: 'post',
+        data: {apply: 1},
+        dataType: 'json',
+        success: function(json) {
+            $('.alert-dismissible').remove();
+
+            if (json['error']) {
+                $('#alert').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + json['error'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                setUpdateBusy(false);
+                return;
+            }
+
+            if (json['success']) {
+                updateReady = false;
+                $('#alert').prepend('<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> ' + json['success'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+
+                if (json['version']) {
+                    $('#update-installed-version').text(json['version']);
+                }
+
+                setUpdateBusy(false);
+                window.setTimeout(function() {
+                    window.location.reload();
+                }, 800);
+            }
+        },
+        error: function() {
+            $('#alert').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + {{ error_upgrade|json_encode|raw }} + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+        },
+        complete: function() {
+            setUpdateBusy(false);
+        }
+    });
+});
+
+checkLanguageUpdate();
+
+function checkLanguageUpdate() {
+    var button = $('#button-check-update');
+
+    if (button.prop('disabled')) {
+        return;
+    }
+
+    var icon = button.find('i');
+
+    button.data('ocn-checking', 1);
+    button.prop('disabled', true);
+    icon.removeClass('fa-sync-alt').addClass('fa-circle-notch fa-spin');
+    $('#alert-language-update').remove();
+
+    $.ajax({
+        url: '{{ check }}'.replaceAll('&amp;', '&'),
+        dataType: 'json',
+        complete: function() {
+            button.removeData('ocn-checking');
+
+            if (languageSaving) {
+                button.data('ocn-lock-was', false);
+            } else {
+                button.prop('disabled', false);
+            }
+
+            icon.removeClass('fa-circle-notch fa-spin').addClass('fa-sync-alt');
+        },
+        success: function(json) {
+            renderLanguageUpdate('#alert', json, true);
+            renderLanguageUpdate('#update-remote', versionAlertJson(json), false);
+            renderAvailableVersion(json);
+        },
+        error: function() {
+            var json = {error: {{ error_update|json_encode|raw }}};
+
+            renderLanguageUpdate('#alert', json, true);
+            renderLanguageUpdate('#update-remote', json, false);
+            $('#update-available-version').text('');
+        }
+    });
+}
+
+function versionAlertJson(json) {
+    var copy = $.extend({}, json);
+
+    if (copy['message']) {
+        delete copy['error'];
+    }
+
+    return copy;
+}
+
+function applyCompareResult(json) {
+    var changed = json['changed'] || [];
+    var added = json['added'] || [];
+    var removed = json['removed'] || [];
+
+    updateReady = !json['error'] && !!json['newer'] && (changed.length + added.length + removed.length) > 0;
+    renderLanguageUpdate('#update-remote', versionAlertJson(json), false);
+    renderAvailableVersion(json);
+    renderUpdateFiles(json);
+    setUpdateBusy(false);
+}
+
+function renderAvailableVersion(json) {
+    var box = $('#update-available-version');
+
+    box.empty();
+
+    if (!json || !json['version']) {
+        return;
+    }
+
+    if (json['url']) {
+        box.append($('<a>', {
+            href: json['url'],
+            target: '_blank',
+            rel: 'noopener',
+            text: json['version']
+        }));
+        return;
+    }
+
+    box.text(json['version']);
+}
+
+function renderUpdateFiles(json) {
+    var box = $('#update-files');
+
+    box.empty();
+
+    if (json['error']) {
+        box.append($('<div class="alert alert-danger"></div>').text(json['error']));
+        return;
+    }
+
+    if (json['files_message']) {
+        box.append($('<div class="alert alert-secondary"></div>').text(json['files_message']));
+    }
+
+    var groups = [
+        ['changed', {{ text_file_changed|json_encode|raw }}],
+        ['added', {{ text_file_added|json_encode|raw }}],
+        ['removed', {{ text_file_removed|json_encode|raw }}]
+    ];
+    var rows = [];
+
+    $.each(groups, function(_, group) {
+        $.each(json[group[0]] || [], function(_, path) {
+            rows.push({path: path, label: group[1]});
+        });
+    });
+
+    if (!rows.length) {
+        return;
+    }
+
+    var table = $('<table class="table table-bordered align-middle mb-0"></table>');
+    var head = $('<tr></tr>');
+
+    head.append($('<th></th>').text({{ column_file|json_encode|raw }}));
+    head.append($('<th></th>').text({{ column_change|json_encode|raw }}));
+    table.append($('<thead></thead>').append(head));
+
+    var body = $('<tbody></tbody>');
+
+    $.each(rows, function(_, row) {
+        var line = $('<tr></tr>');
+
+        line.append($('<td></td>').text(row.path));
+        line.append($('<td></td>').text(row.label));
+        body.append(line);
+    });
+
+    table.append(body);
+    box.append($('<div class="table-responsive"></div>').append(table));
+}
+
+function setUpdateBusy(busy, button) {
+    $('#button-compare, #button-upgrade').each(function() {
+        var item = $(this);
+        var icon = item.find('i');
+        var idle = item.attr('data-icon');
+
+        icon.removeClass('fa-circle-notch fa-spin').addClass(idle);
+
+        if (busy && button && item.is(button)) {
+            icon.removeClass(idle).addClass('fa-circle-notch fa-spin');
+        }
+    });
+
+    $('#button-compare').prop('disabled', busy);
+    $('#button-upgrade').prop('disabled', busy || !updateReady);
+}
+
+function languageUpdateClass(json) {
+    if (!json || json['error']) {
+        return 'alert-danger';
+    }
+
+    if (json['newer']) {
+        return json['kind'] === 'release' ? 'alert-success' : 'alert-info';
+    }
+
+    return 'alert-secondary';
+}
+
+function languageUpdateIcon(type) {
+    if (type === 'alert-success' || type === 'alert-secondary') {
+        return 'fa-circle-check';
+    }
+
+    if (type === 'alert-info') {
+        return 'fa-circle-info';
+    }
+
+    return 'fa-circle-exclamation';
+}
+
+function appendLanguageUpdateMessage(alert, json) {
+    var message = json['error'] || json['message'] || '';
+    var version = json['version'] || '';
+    var start = version ? message.indexOf(version) : -1;
+
+    if (start >= 0 && json['url']) {
+        alert.append(document.createTextNode(message.substring(0, start)));
+        alert.append($('<a>', {
+            href: json['url'],
+            target: '_blank',
+            rel: 'noopener',
+            text: version
+        }));
+        alert.append(document.createTextNode(message.substring(start + version.length)));
+        return;
+    }
+
+    if (json['url'] && json['newer']) {
+        alert.append(document.createTextNode(message + ' '));
+        alert.append($('<a>', {
+            href: json['url'],
+            target: '_blank',
+            rel: 'noopener',
+            text: version
+        }));
+        return;
+    }
+
+    alert.append(document.createTextNode(message));
+}
+
+function renderLanguageUpdate(target, json, dismissible) {
+    var type = languageUpdateClass(json);
+    var alert = $('<div class="alert"></div>').addClass(type);
+
+    alert.append($('<i class="fa-solid"></i>').addClass(languageUpdateIcon(type)));
+    alert.append(document.createTextNode(' '));
+    appendLanguageUpdateMessage(alert, json);
+
+    if (dismissible) {
+        alert.attr('id', 'alert-language-update').addClass('alert-dismissible');
+        alert.append(' <button type="button" class="btn-close" data-bs-dismiss="alert"></button>');
+        $('#alert-language-update').remove();
+        $(target).prepend(alert);
+        return;
+    }
+
+    alert.addClass('mb-0');
+    $(target).empty().append(alert);
+}
+//--></script>
+{{ footer }}

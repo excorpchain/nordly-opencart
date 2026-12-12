@@ -1,0 +1,78 @@
+{% if products %}
+  {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> {{ error_warning }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  {% endif %}
+  {% if error_stock %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> {{ error_stock }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  {% endif %}
+  {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> {{ success }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  {% endif %}
+  {% if attention %}
+    <div class="alert alert-info"><i class="fa-solid fa-circle-info"></i> {{ attention }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  {% endif %}
+
+  <h1 class="mb-4">{{ heading_title }}</h1>
+  <div id="output-cart" class="table-responsive card p-3 mb-4">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th class="text-center" style="width: 90px;">{{ column_image }}</th>
+          <th>{{ column_name }}</th>
+          <th style="width: 190px;">{{ column_quantity }}</th>
+          <th class="text-end">{{ column_price }}</th>
+          <th class="text-end">{{ column_total }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for product in products %}
+          <tr>
+            <td class="text-center">
+              {% if product.thumb %}
+                <a href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}" class="img-fluid rounded" style="max-width: 72px;"/></a>
+              {% endif %}
+            </td>
+            <td class="text-start text-wrap">
+              <a href="{{ product.href }}" class="fw-semibold">{{ product.name }}</a>{% if not product.stock %} <span class="text-danger fw-semibold">***</span>{% endif %}
+              <div class="small text-muted">{{ text_model }}: {{ product.model }}</div>
+            </td>
+            <td>
+              <form method="post" data-oc-target="#shopping-cart">
+                <div class="input-group input-group-sm">
+                  <input type="text" name="quantity" value="{{ product.quantity }}" size="2" class="form-control text-center{% if product.minimum %} is-invalid{% endif %}"/>
+                  <input type="hidden" name="key" value="{{ product.cart_id }}"/>
+                  <button type="submit" formaction="{{ edit }}" title="{{ button_update }}" class="btn btn-outline-nordly px-2"><i class="fa-solid fa-rotate"></i></button>
+                  <a href="{{ product.remove }}" title="{{ button_remove }}" class="btn btn-danger px-2"><i class="fa-solid fa-trash"></i></a>
+                </div>
+              </form>
+              {% if product.minimum %}
+                <small class="invalid-feedback d-block">{{ product.minimum }}</small>
+              {% endif %}
+            </td>
+            <td class="text-end text-nowrap">{{ product.price }}</td>
+            <td class="text-end fw-semibold text-nowrap">{{ product.total }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot id="checkout-total">
+        {% for total in totals %}
+          <tr>
+            <td colspan="4" class="text-end"><strong>{{ total.title }}</strong></td>
+            <td class="text-end fw-semibold text-nowrap">{{ total.text }}</td>
+          </tr>
+        {% endfor %}
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="d-flex flex-wrap justify-content-between gap-2">
+    <a href="katalog" class="btn-outline-nordly">{{ button_shopping }}</a>
+    <a href="{{ checkout }}" class="nordly-btn-primary">{{ button_checkout }}</a>
+  </div>
+{% else %}
+  <div class="nordly-editorial text-center py-5">
+    <h1 class="mb-3">{{ heading_title }}</h1>
+    <p class="text-muted mb-4">{{ text_no_results }}</p>
+    <a href="katalog" class="nordly-btn-primary">Перейти в каталог</a>
+  </div>
+{% endif %}

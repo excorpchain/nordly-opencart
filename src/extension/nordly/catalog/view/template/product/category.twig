@@ -1,0 +1,64 @@
+{{ header }}
+<div id="product-category" class="container">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  <div class="row g-4">
+    {{ column_left }}
+    <div id="content" class="col-12 col-lg-9">
+      {{ content_top }}
+      <div class="mb-4 pb-3 border-bottom" style="border-color: var(--nordly-border) !important;">
+        <h1 class="mb-2">{{ heading_title }}</h1>
+        {% if description %}
+          <div class="text-muted">{{ description }}</div>
+        {% endif %}
+      </div>
+
+      {% if products %}
+        <div class="row g-2 align-items-center mb-4">
+          <div class="col-sm-6 col-md-5">
+            <div class="input-group">
+              <label for="input-sort" class="input-group-text">{{ text_sort }}</label>
+              <select id="input-sort" class="form-select" onchange="location = this.value;">
+                {% for sorts in sorts %}
+                  <option value="{{ sorts.href }}"{% if sorts.value == '%s-%s'|format(sort, order) %} selected{% endif %}>{{ sorts.text }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-3 ms-md-auto">
+            <div class="input-group">
+              <label for="input-limit" class="input-group-text">{{ text_limit }}</label>
+              <select id="input-limit" class="form-select" onchange="location = this.value;">
+                {% for limits in limits %}
+                  <option value="{{ limits.href }}"{% if limits.value == limit %} selected{% endif %}>{{ limits.text }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="product-list" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3 mb-4">
+          {% for product in products %}
+            <div class="col">{{ product }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="row align-items-center">
+          <div class="col-sm-6 text-start">{{ pagination }}</div>
+          <div class="col-sm-6 text-sm-end small text-muted">{{ results }}</div>
+        </div>
+      {% else %}
+        <div class="nordly-editorial text-center py-5">
+          <p class="mb-3">{{ text_no_results }}</p>
+          <a href="{{ continue }}" class="nordly-btn-primary">{{ button_continue }}</a>
+        </div>
+      {% endif %}
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</div>
+{{ footer }}

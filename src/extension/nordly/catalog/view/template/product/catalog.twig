@@ -1,0 +1,120 @@
+{{ header }}
+<div id="product-catalog" class="container">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  <div class="row g-4">
+    <div class="col-12 col-lg-3 nordly-sidebar-wrap">
+      {{ column_left }}
+      {% if filter_groups %}
+        <div class="card mt-3">
+          <div class="card-header"><i class="fa-solid fa-sliders"></i> Фильтр</div>
+          <div class="list-group list-group-flush">
+            {% for filter_group in filter_groups %}
+              <div class="list-group-item fw-semibold small text-uppercase text-muted">{{ filter_group.name }}</div>
+              <div class="list-group-item">
+                {% for filter in filter_group.filter %}
+                  <div class="form-check">
+                    <input type="checkbox" name="nordly_filter[]" value="{{ filter.filter_id }}" id="nordly-filter-{{ filter.filter_id }}" class="form-check-input"{% if filter.filter_id in filter_selected %} checked{% endif %}/>
+                    <label for="nordly-filter-{{ filter.filter_id }}" class="form-check-label small">{{ filter.name }}</label>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+          <div class="card-footer d-flex gap-2">
+            <button type="button" id="button-nordly-filter" class="btn btn-primary flex-grow-1">Применить</button>
+            {% if filter_selected %}
+              <a href="{{ filter_reset }}" class="btn btn-outline-nordly">Сброс</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+    <div id="content" class="col-12 col-lg-9">
+      {{ content_top }}
+      <div class="mb-4 pb-3 border-bottom" style="border-color: var(--nordly-border) !important;">
+        <h1 class="mb-2">{{ heading_title }}</h1>
+        <div class="text-muted">{{ description }}</div>
+      </div>
+
+      {% if categories %}
+        <div class="row row-cols-2 row-cols-md-5 g-2 mb-4">
+          {% for category in categories %}
+            <div class="col">
+              <a href="{{ category.href }}" class="nordly-cat-card">
+                <div class="nordly-cat-thumb">
+                  <img src="{{ category.thumb }}" alt="{{ category.name }}" loading="lazy"/>
+                </div>
+                <div class="nordly-cat-body py-2 px-2">
+                  <span class="nordly-cat-name small">{{ category.name }}</span>
+                  <span class="nordly-cat-count">{{ category.count }}</span>
+                </div>
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if products %}
+        <div class="row g-2 align-items-center mb-4">
+          <div class="col-sm-6 col-md-5">
+            <div class="input-group">
+              <label for="input-sort" class="input-group-text">{{ text_sort }}</label>
+              <select id="input-sort" class="form-select" onchange="location = this.value;">
+                {% for sorts in sorts %}
+                  <option value="{{ sorts.href }}"{% if sorts.value == '%s-%s'|format(sort, order) %} selected{% endif %}>{{ sorts.text }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-3 ms-md-auto">
+            <div class="input-group">
+              <label for="input-limit" class="input-group-text">{{ text_limit }}</label>
+              <select id="input-limit" class="form-select" onchange="location = this.value;">
+                {% for limits in limits %}
+                  <option value="{{ limits.href }}"{% if limits.value == limit %} selected{% endif %}>{{ limits.text }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="product-list" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3 mb-4">
+          {% for product in products %}
+            <div class="col">{{ product }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="row align-items-center">
+          <div class="col-sm-6 text-start">{{ pagination }}</div>
+          <div class="col-sm-6 text-sm-end small text-muted">{{ results }}</div>
+        </div>
+      {% else %}
+        <div class="nordly-editorial text-center py-5">
+          <p class="mb-3">По выбранным фильтрам товары не найдены.</p>
+          <a href="{{ continue }}" class="nordly-btn-primary">Показать все товары</a>
+        </div>
+      {% endif %}
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</div>
+<script type="text/javascript">
+$('#button-nordly-filter').on('click', function() {
+    var selected = [];
+    $('input[name="nordly_filter[]"]:checked').each(function() {
+        selected.push(this.value);
+    });
+    var baseUrl = '{{ filter_action|escape('js') }}';
+    if (selected.length) {
+        location = baseUrl + (baseUrl.indexOf('?') !== -1 ? '&' : '?') + 'filter=' + selected.join(',');
+    } else {
+        location = baseUrl;
+    }
+});
+</script>
+{{ footer }}

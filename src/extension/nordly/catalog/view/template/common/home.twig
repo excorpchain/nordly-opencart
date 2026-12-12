@@ -1,0 +1,90 @@
+{{ header }}
+<div id="common-home" class="container">
+  <section class="nordly-hero">
+    <div class="row g-0 align-items-stretch">
+      <div class="col-lg-6">
+        <div class="nordly-hero-copy">
+          <span class="nordly-kicker">NORDLY · Home &amp; Lifestyle</span>
+          <h1 class="nordly-hero-title">Дом начинается с деталей</h1>
+          <p class="nordly-hero-desc">Керамика, натуральный текстиль, свет и системы хранения в спокойной эстетике скандинавского минимализма и Japandi. Пространство для жизни, в котором легко дышать.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{{ nordly_catalog }}" class="nordly-btn-primary">Перейти в каталог</a>
+            <a href="{{ nordly_about }}" class="btn-outline-nordly">О магазине</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="nordly-hero-media">
+          <img src="{{ nordly_hero_image }}" alt="Интерьер NORDLY — скандинавский минимализм"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nordly-section">
+    <div class="nordly-section-head">
+      <h2>Категории</h2>
+      <a href="{{ nordly_catalog }}" class="small fw-semibold">Смотреть весь каталог →</a>
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3">
+      {% for category in nordly_categories %}
+        <div class="col">
+          <a href="{{ category.href }}" class="nordly-cat-card">
+            <div class="nordly-cat-thumb">
+              <img src="{{ category.thumb }}" alt="{{ category.name }}" loading="lazy"/>
+            </div>
+            <div class="nordly-cat-body">
+              <span class="nordly-cat-name">{{ category.name }}</span>
+              <span class="nordly-cat-count">{{ category.count }}</span>
+            </div>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="nordly-section">
+    <div class="nordly-section-head">
+      <h2>Популярные товары</h2>
+      <a href="{{ nordly_catalog }}" class="small fw-semibold">Все товары →</a>
+    </div>
+    <div class="nordly-featured-wrap">{{ content_top }}</div>
+  </section>
+
+  <section class="nordly-section">
+    <div class="nordly-section-head">
+      <h2>Подход NORDLY</h2>
+    </div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+      {% for item in nordly_advantages %}
+        <div class="col">
+          <div class="nordly-adv-card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="nordly-section">
+    <div class="nordly-editorial">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="nordly-kicker">Философия NORDLY</span>
+          <h2 class="mb-2">Уютный дом без лишнего шума</h2>
+          <p class="text-muted mb-0">Мы подбираем предметы с чистыми линиями, натуральными фактурами и спокойной палитрой. Удобная доставка по городу, бесплатный самовывоз и бережная упаковка каждого заказа.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="{{ nordly_about }}" class="btn-outline-nordly">О магазине</a>
+            <a href="{{ nordly_delivery }}" class="nordly-btn-primary">Доставка и оплата</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{ content_bottom }}
+</div>
+{{ footer }}

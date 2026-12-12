@@ -1,0 +1,190 @@
+{{ header }}
+<div id="product-info" class="container">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  <div class="row g-4">
+    {{ column_left }}
+    <div id="content" class="col">
+      {{ content_top }}
+      <div class="row g-4 mb-5">
+        <div class="col-md-6">
+          <div class="nordly-gallery-main">
+            {% if thumb %}
+              <img id="nordly-main-image" src="{{ popup ?: thumb }}" alt="{{ heading_title }}" title="{{ heading_title }}"/>
+            {% endif %}
+          </div>
+          {% if images %}
+            <div class="nordly-gallery-thumbs">
+              {% if thumb %}
+                <button type="button" class="nordly-gallery-thumb active" data-full="{{ popup ?: thumb }}">
+                  <img src="{{ thumb }}" alt="{{ heading_title }}"/>
+                </button>
+              {% endif %}
+              {% for image in images %}
+                <button type="button" class="nordly-gallery-thumb" data-full="{{ image.popup ?: image.thumb }}">
+                  <img src="{{ image.thumb }}" alt="{{ heading_title }}"/>
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="col-md-6">
+          <div class="small text-muted mb-1">
+            {% if manufacturer %}{{ manufacturer }} · {% endif %}Артикул: {{ sku ?: model }}
+          </div>
+          <h1 class="mb-3">{{ heading_title }}</h1>
+
+          <div class="mb-3">
+            <span class="badge rounded-pill {{ in_stock ? 'text-bg-light border' : 'text-bg-danger' }}" style="border-color: var(--nordly-border) !important; color: var(--nordly-text);">
+              {{ stock_text ?: stock }}
+            </span>
+          </div>
+
+          {% if price %}
+            <div class="d-flex align-items-baseline gap-3 mb-4">
+              {% if not special %}
+                <span class="fs-2 fw-semibold">{{ price }}</span>
+              {% else %}
+                <span class="fs-2 fw-semibold">{{ special }}</span>
+                <span class="fs-5 text-muted text-decoration-line-through">{{ price }}</span>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          <div id="product" class="mb-4">
+            <form id="form-product">
+              {% if options %}
+                {% for option in options %}
+                  {% if option.type == 'select' %}
+                    <div class="mb-3{% if option.required %} required{% endif %}">
+                      <label for="input-option-{{ option.product_option_id }}" class="form-label">{{ option.name }}</label>
+                      <select name="option[{{ option.product_option_id }}]" id="input-option-{{ option.product_option_id }}" class="form-select">
+                        <option value="">{{ text_select }}</option>
+                        {% for option_value in option.product_option_value %}
+                          <option value="{{ option_value.product_option_value_id }}">{{ option_value.name }}</option>
+                        {% endfor %}
+                      </select>
+                      <div id="error-option-{{ option.product_option_id }}" class="invalid-feedback"></div>
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+
+              <div class="d-flex flex-wrap align-items-stretch gap-2">
+                <div style="width: 110px;">
+                  <label for="input-quantity" class="visually-hidden">{{ entry_qty }}</label>
+                  <input type="number" name="quantity" value="{{ minimum }}" min="{{ minimum }}" {% if quantity_available > 0 %}max="{{ quantity_available }}"{% endif %} id="input-quantity" class="form-control text-center h-100"/>
+                </div>
+                <button type="submit" id="button-cart" class="btn btn-primary flex-grow-1" {% if not in_stock %}disabled{% endif %}>
+                  <i class="fa-solid fa-bag-shopping"></i>
+                  <span>{{ in_stock ? button_cart : 'Нет в наличии' }}</span>
+                </button>
+              </div>
+              <input type="hidden" name="product_id" value="{{ product_id }}" id="input-product-id"/>
+              <div id="error-quantity" class="form-text text-danger"></div>
+            </form>
+          </div>
+
+          <form method="post" data-oc-toggle="ajax" class="mb-4">
+            <input type="hidden" name="product_id" value="{{ product_id }}"/>
+            <button type="submit" formaction="{{ wishlist_add }}" class="btn btn-outline-nordly btn-sm">
+              <i class="fa-regular fa-heart"></i>
+              <span>{{ button_wishlist }}</span>
+            </button>
+          </form>
+
+          <div class="mb-4">
+            <h2 class="h4 mb-2">{{ tab_description }}</h2>
+            <div class="text-muted">{{ description }}</div>
+          </div>
+
+          {% if attribute_groups %}
+            <div>
+              <h2 class="h4 mb-2">Характеристики</h2>
+              <div class="table-responsive">
+                <table class="table table-bordered nordly-specs-table mb-0">
+                  <tbody>
+                    {% for attribute_group in attribute_groups %}
+                      {% for attribute in attribute_group.attribute %}
+                        <tr>
+                          <th>{{ attribute.name }}</th>
+                          <td>{{ attribute.text }}</td>
+                        </tr>
+                      {% endfor %}
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      {{ related }}
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</div>
+<script type="text/javascript">
+$('.nordly-gallery-thumb').on('click', function() {
+    var full = $(this).data('full');
+    if (full) {
+        $('#nordly-main-image').attr('src', full);
+        $('.nordly-gallery-thumb').removeClass('active');
+        $(this).addClass('active');
+    }
+});
+
+$('#form-product').on('submit', function(e) {
+    e.preventDefault();
+    var qtyInput = $('#input-quantity');
+    var maxQty = parseInt(qtyInput.attr('max') || '0', 10);
+    var reqQty = parseInt(qtyInput.val() || '1', 10);
+
+    if (maxQty > 0 && reqQty > maxQty) {
+        $('#error-quantity').text('Доступно на складе: ' + maxQty + ' шт.');
+        qtyInput.addClass('is-invalid');
+        return;
+    }
+    $('#error-quantity').text('');
+    qtyInput.removeClass('is-invalid');
+
+    $.ajax({
+        url: 'index.php?route=checkout/cart.add&language={{ language }}',
+        type: 'post',
+        data: $('#form-product').serialize(),
+        dataType: 'json',
+        contentType: 'application/x-www-form-urlencoded',
+        cache: false,
+        processData: false,
+        beforeSend: function() {
+            $('#button-cart').button('loading');
+        },
+        complete: function() {
+            $('#button-cart').button('reset');
+        },
+        success: function(json) {
+            $('#form-product').find('.is-invalid').removeClass('is-invalid');
+            $('#form-product').find('.invalid-feedback').removeClass('d-block');
+
+            if (json['error']) {
+                for (var key in json['error']) {
+                    $('#input-' + key.replaceAll('_', '-')).addClass('is-invalid');
+                    $('#error-' + key.replaceAll('_', '-')).html(json['error'][key]).addClass('d-block');
+                }
+            }
+
+            if (json['success']) {
+                $('#alert').prepend('<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> ' + json['success'] + ' <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>');
+                $('#cart').load('index.php?route=common/cart.info&language={{ language }}');
+            }
+        }
+    });
+});
+</script>
+{{ footer }}

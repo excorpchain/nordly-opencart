@@ -1,0 +1,513 @@
+{
+    "hero-nordly.jpg": {
+        "title": "Living Room Interior",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/Q3N84SQ4YQ.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 540,
+            "dst_w": 1280,
+            "dst_h": 720,
+            "bytes": 85969
+        }
+    },
+    "cat-kuhnya.jpg": {
+        "title": "Kitchen Ceramic",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/CTKGR7O9UB.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 1440,
+            "dst_w": 800,
+            "dst_h": 600,
+            "bytes": 24839
+        }
+    },
+    "cat-tekstil.jpg": {
+        "title": "Bedroom Linen",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/C26E1DKA02.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 640,
+            "dst_w": 800,
+            "dst_h": 600,
+            "bytes": 59742
+        }
+    },
+    "cat-osveshchenie.jpg": {
+        "title": "Table Lamp",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/CGPGQOOQ4I.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 1440,
+            "dst_w": 800,
+            "dst_h": 600,
+            "bytes": 76465
+        }
+    },
+    "luna-2.jpg": {
+        "title": "Flower Vase",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/TKT8BUD2H6.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 552,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 80411
+        }
+    },
+    "wood.jpg": {
+        "title": "Candles Light",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/W1MD6OXURG.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 640,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 46338
+        }
+    },
+    "soft.jpg": {
+        "title": "Chair Pillow",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/V24XMHT4Q6.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 641,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 96047
+        }
+    },
+    "minimal.jpg": {
+        "id": "5194ff3f-39d2-4293-89a6-fe29accd9796",
+        "query": "wall clock",
+        "title": "Wall Clock",
+        "source": "stocksnap",
+        "license": "cc0",
+        "creator": "wu yi",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/PFD4T6FBTZ.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 622,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 74966
+        }
+    },
+    "travertine.jpg": {
+        "id": "ef2fa649-f67d-4bc3-b0ff-048c2dee0405",
+        "query": "serving tray",
+        "title": "Serving Tray: Negoro Ware",
+        "source": "rawpixel",
+        "license": "cc0",
+        "creator": "clevelandart",
+        "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAzL2NsZTE5OTEtLTYyLWltYWdlLmpwZw.jpg",
+        "meta": {
+            "src_w": 1024,
+            "src_h": 725,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 54668
+        }
+    },
+    "horizon.jpg": {
+        "id": "2f33f603-bbd6-476d-8e49-a9c36b3b08ec",
+        "query": "framed picture",
+        "title": "Still Items",
+        "source": "stocksnap",
+        "license": "cc0",
+        "creator": "Jessica Ruscello",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/OQ9T43QXGW.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 640,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 130706
+        }
+    },
+    "arch.jpg": {
+        "id": "f1594dd4-ec76-464a-bfda-27cb612add34",
+        "query": "ceramic figurine",
+        "title": "Vintage ceramic figurine elegance",
+        "source": "rawpixel",
+        "license": "cc0",
+        "creator": "artinstitutechicago",
+        "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTEyL2FpYzkwNDg0LWltYWdlLmpwZw.jpg",
+        "meta": {
+            "src_w": 665,
+            "src_h": 1024,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 68614
+        }
+    },
+    "pillar.jpg": {
+        "id": "f0c906de-3d51-4566-92f6-05145fc87fb8",
+        "query": "candle holder",
+        "title": "Candle Holder (ca. 1940) Joseph",
+        "source": "rawpixel",
+        "license": "cc0",
+        "creator": "nationalgalleryofart",
+        "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3BkMTA5LXBkb2JqMDAyMzUtaW1hZ2UuanBn.jpg",
+        "meta": {
+            "src_w": 731,
+            "src_h": 1024,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 44720
+        }
+    },
+    "mug.jpg": {
+        "id": "66296729-2105-4e37-99c0-426bf389d6a9",
+        "query": "ceramic mug",
+        "title": "White Ceramic Mug",
+        "source": "rawpixel",
+        "license": "cc0",
+        "creator": "",
+        "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHUyMzM0NzYzLWltYWdlLWt3eXJuampiLmpwZw.jpg",
+        "meta": {
+            "src_w": 1024,
+            "src_h": 727,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 38959
+        }
+    },
+    "stone.jpg": {
+        "title": "Stacked Bowls & Plates",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/FTFTNXN41H.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 960,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 71035
+        }
+    },
+    "stone-2.jpg": {
+        "id": "6a10f3a1-856a-4073-8896-8dbddcb0b1f8",
+        "query": "dinner plate",
+        "title": "Dinner plate English arms (one",
+        "source": "rawpixel",
+        "license": "cc0",
+        "creator": "themet",
+        "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L21ldDgyNTc4My1pbWFnZS5qcGc.jpg",
+        "meta": {
+            "src_w": 1024,
+            "src_h": 1024,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 80602
+        }
+    },
+    "oak.jpg": {
+        "title": "Wooden Serving Board",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/UCHRHJWAD3.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 674,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 73898
+        }
+    },
+    "kyoto.jpg": {
+        "id": "0c16f438-723d-4dbf-a521-e594c9348ce7",
+        "query": "ceramic teapot",
+        "title": "Ceramic Teapot",
+        "source": "stocksnap",
+        "license": "cc0",
+        "creator": "Nashad Abdu",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/5811FEC469.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 640,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 70861
+        }
+    },
+    "seal.jpg": {
+        "id": "8e7f591f-3b44-4ea0-ad54-e5b311c3b6a2",
+        "query": "glass jar",
+        "title": "Glass Jar",
+        "source": "stocksnap",
+        "license": "cc0",
+        "creator": "Sophie Sollmann",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/BTTXD4ZQGY.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 641,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 44573
+        }
+    },
+    "bowl.jpg": {
+        "id": "3768c9c0-da1a-4310-a73d-1170a0c53e45",
+        "query": "ceramic bowl",
+        "title": "Minimalist white ceramic bowl",
+        "source": "rawpixel",
+        "license": "cc0",
+        "creator": "lacma",
+        "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAyL2xhY21hMjQ5MjY3LWltYWdlLmpwZw.jpg",
+        "meta": {
+            "src_w": 1024,
+            "src_h": 651,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 43784
+        }
+    },
+    "pure.jpg": {
+        "title": "Ceramic & Glass",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/ZQA3WT2CL9.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 640,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 49879
+        }
+    },
+    "butter.jpg": {
+        "title": "Ceramic Tableware",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/M50EGNEZ4Z.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 663,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 33301
+        }
+    },
+    "cloud.jpg": {
+        "id": "65fdb03f-db01-41b3-87eb-1bef1ca14dfb",
+        "query": "knit blanket",
+        "title": "Original public domain image Wikimedia",
+        "source": "rawpixel",
+        "license": "cc0",
+        "creator": "",
+        "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA0L3Vwd2s2MTc3NzE3Ny13aWtpbWVkaWEtaW1hZ2Uta293cWQ2MWwuanBn.jpg",
+        "meta": {
+            "src_w": 1024,
+            "src_h": 666,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 166127
+        }
+    },
+    "linen.jpg": {
+        "id": "cada1708-32ed-454a-8900-f54709b1823f",
+        "query": "bath towel",
+        "title": "Bath Towels",
+        "source": "stocksnap",
+        "license": "cc0",
+        "creator": "Candace McDaniel",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/AXKFEL7HBL.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 640,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 70444
+        }
+    },
+    "calm.jpg": {
+        "id": "262086b8-0b98-43ec-a458-b49c3c2b1c64",
+        "query": "bedding",
+        "title": "Sleeping Bed",
+        "source": "stocksnap",
+        "license": "cc0",
+        "creator": "elizabeth lies",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/843D85B223.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 720,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 63471
+        }
+    },
+    "table.jpg": {
+        "id": "2e75ecee-21f6-4a60-b364-259fe12e5fb6",
+        "query": "linen napkin",
+        "title": "Napkin",
+        "source": "rawpixel",
+        "license": "cc0",
+        "creator": "clevelandart",
+        "url": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIzLTAzL2NsZTE5MjEtLTExNDYtaW1hZ2UuanBn.jpg",
+        "meta": {
+            "src_w": 1024,
+            "src_h": 997,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 153138
+        }
+    },
+    "dune.jpg": {
+        "title": "Plaid Fabric",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/NGJT5MY0VE.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 641,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 176890
+        }
+    },
+    "waffle.jpg": {
+        "title": "Towels Dresser",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/6G6F0R60R3.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 634,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 114039
+        }
+    },
+    "nora.jpg": {
+        "title": "Bedside Lamp",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/EGXWIV409M.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 540,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 79589
+        }
+    },
+    "nora-2.jpg": {
+        "id": "6742c9cc-6d87-4578-8785-60c92e70807e",
+        "query": "modern lamp",
+        "title": "Apartment Bed",
+        "source": "stocksnap",
+        "license": "cc0",
+        "creator": "Medhat Ayad",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/EGXWIV409M.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 540,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 73884
+        }
+    },
+    "glow.jpg": {
+        "id": "96d1c9b9-fcf7-4fed-90eb-5aac8bf6a170",
+        "query": "night light",
+        "title": "night lights bokeh",
+        "source": "rawpixel",
+        "license": "cc0",
+        "creator": "",
+        "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg2OTYwNjktaW1hZ2Uta3d2eGp2M28uanBn.jpg",
+        "meta": {
+            "src_w": 1024,
+            "src_h": 681,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 39270
+        }
+    },
+    "line.jpg": {
+        "id": "efea24d6-ced8-44cb-9a82-1275db3b33ab",
+        "query": "floor lamp",
+        "title": "Condo Loft",
+        "source": "stocksnap",
+        "license": "cc0",
+        "creator": "Leeroy",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/15134A07A3.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 640,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 95963
+        }
+    },
+    "warm-light.jpg": {
+        "title": "String Lights",
+        "source": "stocksnap",
+        "license": "cc0",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/5B70EA658B.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 640,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 47366
+        }
+    },
+    "grid.jpg": {
+        "id": "1290b553-1815-4ac0-b966-cfb516dcb8fa",
+        "query": "desk organizer",
+        "title": "Lifestyle Office",
+        "source": "stocksnap",
+        "license": "cc0",
+        "creator": "Tirachard Kumtanom",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/J7TBQBUB5E.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 641,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 91123
+        }
+    },
+    "wave.jpg": {
+        "title": "Woven Basket",
+        "source": "local",
+        "license": "local",
+        "meta": {
+            "src_w": 1152,
+            "src_h": 864,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 106613
+        }
+    },
+    "box.jpg": {
+        "id": "59ec9442-e3be-4f42-866b-248e72c8a78d",
+        "query": "wooden box",
+        "title": "Wooden Box",
+        "source": "stocksnap",
+        "license": "cc0",
+        "creator": "Clem Onojeghuo",
+        "url": "https://cdn.stocksnap.io/img-thumbs/960w/BU414ZIDDD.jpg",
+        "meta": {
+            "src_w": 960,
+            "src_h": 683,
+            "dst_w": 800,
+            "dst_h": 800,
+            "bytes": 154113
+        }
+    }
+}

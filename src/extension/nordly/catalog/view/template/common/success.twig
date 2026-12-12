@@ -1,0 +1,30 @@
+{{ header }}
+<div id="common-success" class="container">
+  <ul class="breadcrumb">
+    {% for breadcrumb in breadcrumbs %}
+      <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+    {% endfor %}
+  </ul>
+  <div class="row">
+    {{ column_left }}
+    <div id="content" class="col">
+      {{ content_top }}
+      <div class="nordly-editorial text-center py-5 my-3">
+        <span class="nordly-kicker">NORDLY · Подтверждение заказа</span>
+        <h1 class="mb-3">{{ heading_title }}</h1>
+        {% if nordly_order_id > 0 %}
+          <p class="fs-4 fw-semibold mb-3">Номер вашего заказа: №{{ nordly_order_id }}</p>
+        {% endif %}
+        <div class="text-muted mx-auto mb-4" style="max-width: 56ch;">{{ text_message }}</div>
+        <p class="small text-muted mb-4">Ваш заказ принят и получил статус «Ожидает обработки».</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <a href="{{ nordly_catalog ?: continue }}" class="nordly-btn-primary">Вернуться в каталог</a>
+          <a href="{{ continue }}" class="btn-outline-nordly">На главную</a>
+        </div>
+      </div>
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</div>
+{{ footer }}
